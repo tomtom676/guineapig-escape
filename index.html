@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Guineapig Escape</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #1b1f2a; }
+    body { display: flex; align-items: center; justify-content: center; }
+    canvas {
+      display: block;
+      width: min(100vw, calc(100vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <script src="js/level.js"></script>
+
+  <!-- MAPS: the order of these lines = the order of levels in the game
+       (and of the stops on the map to Peru, see js/worldmap.js).
+       New level = new file in the maps/ folder + a new line here. -->
+  <script src="maps/level1.js"></script>
+  <script src="maps/level2.js"></script>
+  <script src="maps/level3.js"></script>
+  <script src="maps/level4.js"></script>
+  <script src="maps/level5.js"></script>
+  <script src="maps/level6.js"></script>
+  <script src="maps/level7.js"></script>
+  <script src="maps/level8.js"></script>
+  <script src="maps/level9.js"></script>
+
+  <script src="js/sound.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/accessories.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/street.js"></script>
+  <script src="js/worldmap.js"></script>
+  <script src="js/help.js"></script>
+  <script src="js/mapdetail.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/enemy.js"></script>
+  <script src="js/birds.js"></script>
+  <script src="js/traffic.js"></script>
+  <script src="js/gibraltar.js"></script>
+  <script src="js/sahara.js"></script>
+  <script src="js/dakar.js"></script>
+  <script src="js/cargoship.js"></script>
+  <script src="js/caribbean.js"></script>
+  <script src="js/amazon.js"></script>
+  <script src="js/andes.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/ambient.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/deaths.js"></script>
+  <script src="js/pause.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

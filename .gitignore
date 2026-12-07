@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+
+# VS Code / JetBrains
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Node / build output (if ever added)
+node_modules/
+dist/
+*.log
