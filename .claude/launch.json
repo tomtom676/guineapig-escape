@@ -4,7 +4,7 @@
     {
       "name": "game",
       "runtimeExecutable": "powershell.exe",
-      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Users\\tomto\\AppData\\Local\\Temp\\claude\\c383ef53b0ac8231\\52cddaf5-5f3d-401f-91eb-de78172d9e23\\scratchpad\\serve.ps1", "-Root", "C:\\Users\\tomto\\Documents\\Programming\\Plosinovka"],
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".claude\\serve.ps1"],
       "port": 8765
     }
   ]

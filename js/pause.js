@@ -182,7 +182,7 @@ function drawPause() {
 
 // the goodbye screen (when the browser won't let the game close its tab)
 function drawBye() {
-  ctx.drawImage(getTitleMap(), 0, 0);
+  ctx.drawImage(getTitleMap(), 0, 0, VIEW_W, VIEW_H);
   ctx.fillStyle = 'rgba(8,12,24,0.72)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   text('Thanks for playing!', VIEW_W / 2, 150, 46, 'center', '#ffe066');
   ctx.save(); ctx.translate(VIEW_W / 2, 300 - Math.abs(Math.sin(bye.t * 4)) * 8); ctx.scale(3, 3);   // the guinea pig hopping goodbye

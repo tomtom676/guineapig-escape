@@ -9,6 +9,22 @@ const STEP = 1 / 120;   // fixed physics step (120× per second)
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 
+// Sharp picture on any screen: the game is always drawn in VIEW_W × VIEW_H coordinates,
+// but the canvas gets as many real pixels as it covers on screen (big monitors, 4K,
+// zoomed-in browsers), so nothing is blurry from being stretched.
+// RES = real pixels per game pixel. (Capped at 4 so a huge screen doesn't get slow.)
+let RES = 1;
+function fitCanvas() {
+  const r = canvas.getBoundingClientRect();
+  const want = Math.min(4, Math.max(1, (r.width || VIEW_W) * (window.devicePixelRatio || 1) / VIEW_W));
+  if (Math.abs(want - RES) < 0.01 && canvas.width === Math.round(VIEW_W * RES)) return;
+  RES = want;
+  canvas.width = Math.round(VIEW_W * RES);
+  canvas.height = Math.round(VIEW_H * RES);
+}
+fitCanvas();
+addEventListener('resize', fitCanvas);
+
 // ---------------------------------------------------------------------
 //  Controls
 // ---------------------------------------------------------------------
@@ -362,6 +378,7 @@ function cutsceneZoom() {
 }
 
 function draw() {
+  ctx.setTransform(RES, 0, 0, RES, 0, 0);          // game coordinates → real canvas pixels (see fitCanvas)
   if (game.state === 'bye') { drawBye(); return; }                 // quit: the goodbye screen (js/pause.js)
   if (game.state === 'map') { drawWorldMap(); drawHelp(); return; }
   const inLevel = game.level && game.state !== 'title';
@@ -557,14 +574,17 @@ function drawTiles(lv) {
 // The back wall of the room. Everything here moves at half speed (parallax),
 // so it feels further away than the furniture.
 const WALL_PARALLAX = 0.5;
-let wallpaperPattern = null;
+let wallpaperPattern = null, wallpaperRes = 0;
 
 // small flower wallpaper, drawn once into a tile and then repeated
+// (the tile has RES× more pixels, so it stays sharp on big screens)
 function getWallpaper() {
-  if (wallpaperPattern) return wallpaperPattern;
+  if (wallpaperPattern && wallpaperRes === RES) return wallpaperPattern;
+  wallpaperRes = RES;
   const c = document.createElement('canvas');
-  c.width = 48; c.height = 56;
+  c.width = Math.round(48 * RES); c.height = Math.round(56 * RES);
   const g = c.getContext('2d');
+  g.scale(c.width / 48, c.height / 56);
   g.fillStyle = '#f3e4c6'; g.fillRect(0, 0, 48, 56);
   g.fillStyle = 'rgba(205,175,125,0.22)'; g.fillRect(23, 0, 2, 56);          // pinstripe
   const flower = (cx, cy) => {
@@ -609,7 +629,7 @@ function drawHouseBackground(lv) {
 
   // wallpaper
   const pat = getWallpaper();
-  pat.setTransform(new DOMMatrix([1, 0, 0, 1, -off, 0]));
+  pat.setTransform(new DOMMatrix([48 / Math.round(48 * RES), 0, 0, 56 / Math.round(56 * RES), -off, 0]));
   ctx.fillStyle = pat;
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
@@ -2168,14 +2188,17 @@ const MAP_LAND = [
   [[-44, 60], [-41, 62], [-38, 65.5], [-32, 68], [-24, 70.5], [-20, 76], [-60, 76], [-56, 72], [-53, 68], [-51, 64], [-48, 61]],
 ];
 
-let titleMapCanvas = null;
+let titleMapCanvas = null, titleMapRes = 0;
 
 // the parts of the map that never move, drawn once and reused
+// (with RES× more pixels, so it stays sharp on big screens – draw it with drawTitleMap())
 function getTitleMap() {
-  if (titleMapCanvas) return titleMapCanvas;
+  if (titleMapCanvas && titleMapRes === RES) return titleMapCanvas;
+  titleMapRes = RES;
   const c = document.createElement('canvas');
-  c.width = VIEW_W; c.height = VIEW_H;
+  c.width = Math.round(VIEW_W * RES); c.height = Math.round(VIEW_H * RES);
   const g = c.getContext('2d');
+  g.scale(c.width / VIEW_W, c.height / VIEW_H);
 
   const sea = g.createLinearGradient(0, 0, VIEW_W, VIEW_H);                     // ocean
   sea.addColorStop(0, '#2b5576'); sea.addColorStop(1, '#1f3f5c');
@@ -2516,7 +2539,7 @@ function drawShip(x, y, facing) {
 }
 
 function drawTitleMap() {
-  ctx.drawImage(getTitleMap(), 0, 0);
+  ctx.drawImage(getTitleMap(), 0, 0, VIEW_W, VIEW_H);
   drawMapCritters();
   const w = getWorldPath(), total = w.dist[w.dist.length - 1], shown = w.stopAt[routeSeen() - 1];
 

@@ -154,7 +154,7 @@ addEventListener('click', e => {
 });
 
 function drawWorldMap() {
-  ctx.drawImage(getTitleMap(), 0, 0);
+  ctx.drawImage(getTitleMap(), 0, 0, VIEW_W, VIEW_H);
   drawMapCritters();                    // whale, dolphins, shark and turtle (js/game.js)
   ctx.fillStyle = 'rgba(10,20,35,0.25)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   const w = getWorldPath(), reached = reachedLevels();
