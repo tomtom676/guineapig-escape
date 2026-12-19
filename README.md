@@ -18,6 +18,7 @@
 - [When the guinea pig comes to grief](#when-the-guinea-pig-comes-to-grief)
 - [Sounds](#sounds)
 - [Changing the physics](#changing-the-physics)
+- [License](#license)
 
 ## Running
 
@@ -403,3 +404,12 @@ Other volumes: `SOUND` in `js/sound.js` and `SFX` in `js/sfx.js`
 ## Changing the physics
 
 Speed, jump strength, gravity etc. are at the top of `js/player.js`.
+
+## License
+
+Copyright (C) 2026 Tomáš Průša
+
+Guineapig Escape is free software under the
+[GNU General Public License v3.0](LICENSE). You may play, change and share it,
+but if you share a changed version, you must share its source code under the
+same license. It comes with no warranty.
